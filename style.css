@@ -266,19 +266,39 @@ html{scroll-behavior:auto}
 .hero-content .eyebrow{animation:wb-fade-in .8s both}
 @keyframes wb-title-rise{from{opacity:0;transform:translateY(26px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 
-/* Offers carousel - stable horizontal movement */
+/* Offers carousel - autoplay layout */
 .offer-carousel{
-direction:ltr;
-display:grid;
-grid-auto-flow:column;
-grid-auto-columns:calc((100% - 34px)/3);
-gap:17px;
-overflow-x:auto;
-scroll-snap-type:x mandatory;
-scroll-behavior:smooth;
-scrollbar-width:none;
-overscroll-behavior-x:contain;
--webkit-overflow-scrolling:touch;
+  direction:ltr;
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 17px)/2);
+  gap:17px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
+
+.offer-carousel::-webkit-scrollbar{
+  display:none;
+}
+
+.offer-card{
+  direction:ltr;
+  scroll-snap-align:start;
+}
+
+.carousel-controls{
+  direction:ltr;
+}
+
+@media(max-width:650px){
+  .offer-carousel{
+    grid-auto-columns:85%;
+    gap:13px;
+  }
 }
 .offer-carousel::-webkit-scrollbar{display:none}
 .offer-card{direction:ltr;scroll-snap-align:start}
