@@ -1,0 +1,52 @@
+WAVE & BRAVE HOMEPAGE BUILD
+===========================
+
+Approved homepage order:
+1. Hero video + animated "DISCOVER DUBAI. BEYOND THE ORDINARY."
+2. Offers media carousel (automatic right-to-left, 4.2-second interval, manual arrows, pauses on hover/focus)
+3. Yacht Collection
+4. Yacht Party
+5. Water Sports Activities
+6. Excursions & Safari (quiet secondary section)
+7. Customer Reviews
+8. Contact details
+9. Existing WordPress contact form integration slot
+
+IMPORTANT INTEGRATION ITEMS BEFORE LIVE WORDPRESS USE
+- Hero background video is included at assets/hero-yacht-dubai.mp4 (optimized from the user-uploaded 4K source to 1080p/30fps for web playback).
+  A poster image remains as fallback until the video is supplied.
+- Replace each yacht card's temporary enquiry destination with the public-facing
+  MagePeople booking URL for that yacht. Never use /wp-admin/.../edit URLs.
+- The WordPress contact form is intentionally NOT duplicated. Render the
+  existing WordPress form shortcode/widget in #wp-contact-form when integrating
+  this frontend into WordPress.
+- Reviews currently avoid fabricated customer quotes. Connect verified review
+  content/source before publishing named testimonials.
+- The offers and section imagery are visual placeholders and should be replaced
+  with Wave & Brave's own approved media before final publication.
+- This package is for preview/staging. It has not been deployed to the live
+  waveandbrave.com domain and does not change WordPress, WooCommerce, or booking.
+
+
+CONTACT FORM UPDATE
+- A standard responsive enquiry form is now included in the homepage.
+- Fields: name, phone/WhatsApp, email, experience, preferred date, guests, and message.
+- Submission opens WhatsApp to +971545194959 with the entered details prefilled.
+- This is a front-end enquiry flow; it does not store submissions in WordPress or send email automatically.
+- No WordPress contact-form plugin or shortcode is required for this version.
+- Yacht booking buttons still need the public-facing URL for each published yacht; never use wp-admin edit URLs.
+
+
+YACHT PUBLIC URL UPDATE
+- Galeon 780 · 80FT card added to Yacht Collection.
+- Its customer-facing button links to https://waveandbrave.com/yachts/galeon-780-80ft/
+- Other yacht cards are still enquiry links pending their own public booking URLs.
+
+
+PUBLIC YACHT LINKS CONFIRMED (2026-12-16)
+- Galeon 780 · 80FT: https://waveandbrave.com/yachts/galeon-780-80ft/
+- Yacht 52FT: https://waveandbrave.com/yachts/yacht-52ft-premium-aed-900-hour/
+- Integrity 50FT: https://waveandbrave.com/yachts/integrity-50ft/
+- Yacht Party: https://waveandbrave.com/yachts/exclusive-premium-yacht-party-every-weekend/
+- Yacht IDs 3126 and 3085 were supplied as wp-admin edit links only. These are intentionally NOT linked for visitors. Add their public URLs later in Elementor (or in the relevant homepage link settings after the WordPress implementation is confirmed).
+- Other yacht cards without confirmed public URLs remain enquiry placeholders.
