@@ -1,0 +1,2 @@
+document.getElementById('year').textContent=new Date().getFullYear();
+function sendEnquiry(e){e.preventDefault();const f=new FormData(e.target);const lines=['Hello Wave & Brave, I would like to enquire:','Name: '+(f.get('name')||''),'Phone: '+(f.get('phone')||''),'Email: '+(f.get('email')||''),'Interested in: '+(f.get('interest')||''),'Preferred date: '+(f.get('date')||'Flexible'),'Guests: '+(f.get('guests')||'Not specified'),'Message: '+(f.get('message')||'')];window.open('https://wa.me/971545194959?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');}
