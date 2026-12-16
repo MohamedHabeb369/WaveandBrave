@@ -1,0 +1,169 @@
+name: Export Wave & Brave WordPress Theme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/export-wordpress-theme.yml'
+      - 'index.html'
+      - 'assets/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-wordpress-theme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest website
+        uses: actions/checkout@v4
+
+      - name: Build installable WordPress theme
+        shell: bash
+        run: |
+          set -euo pipefail
+          THEME="wave-brave"
+          mkdir -p "$THEME/assets"
+          cp -R assets/. "$THEME/assets/"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path.cwd()
+          theme = root / "wave-brave"
+          html = (root / "index.html").read_text(encoding="utf-8")
+
+          head_match = re.search(r"<head[^>]*>(.*?)</head>", html, re.I | re.S)
+          body_match = re.search(r"<body[^>]*>(.*?)</body>", html, re.I | re.S)
+          if not head_match or not body_match:
+              raise SystemExit("Could not locate the complete HTML head/body in index.html")
+
+          head = head_match.group(1)
+          body = body_match.group(1)
+
+          inline_styles = re.findall(r"<style[^>]*>(.*?)</style>", head, re.I | re.S)
+          css = (root / "assets/style.css").read_text(encoding="utf-8")
+          css += "\n\n/* Inline styles carried over from the latest HTML build */\n" + "\n".join(inline_styles)
+          css += """
+          /* WordPress export: stable video hero stacking */
+          .hero{isolation:isolate}
+          .hero-bg{z-index:0;transform:none;animation:none;background-image:none!important;overflow:hidden}
+          .hero-video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+          .hero-shade{z-index:1}
+          .hero-content,.hero-foot{position:relative;z-index:2}
+          """
+          (theme / "style.css").write_text(
+              "/*\nTheme Name: Wave & Brave\nTheme URI: https://waveandbrave.com\n"
+              "Author: Wave & Brave\nDescription: Premium responsive yacht charter and water experiences theme for Dubai. "
+              "Supports Elementor and WooCommerce.\nVersion: 1.0.0\nRequires at least: 6.0\n"
+              "Tested up to: 6.7\nRequires PHP: 7.4\nLicense: GPL-2.0-or-later\n"
+              "Text Domain: wave-brave\n*/\n\n" + css,
+              encoding="utf-8"
+          )
+
+          # The static assets become theme-relative so they work after installation.
+          body = body.replace('src="/assets/', 'src="<?php echo esc_url(get_template_directory_uri() . \'/assets/')
+          body = body.replace('href="/assets/', 'href="<?php echo esc_url(get_template_directory_uri() . \'/assets/')
+          body = re.sub(r'<script[^>]+src=["\']/assets/main\\.js["\'][^>]*>\\s*</script>', '', body, flags=re.I)
+
+          (theme / "header.php").write_text("""<!doctype html>
+          <html <?php language_attributes(); ?>>
+          <head>
+          <meta charset="<?php bloginfo('charset'); ?>">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="theme-color" content="#071b31">
+          <meta name="description" content="Discover premium yacht charters, water sports and private events in Dubai with Wave & Brave.">
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+          <?php wp_head(); ?>
+          </head>
+          <body <?php body_class(); ?>>
+          <?php wp_body_open(); ?>
+          """, encoding="utf-8")
+
+          # If Elementor content is added to the assigned homepage, WordPress renders
+          # that content instead of the static fallback. This makes a safe transition possible.
+          front = """<?php
+          get_header();
+          $elementor_data = get_post_meta(get_queried_object_id(), '_elementor_data', true);
+          $elementor_mode = get_post_meta(get_queried_object_id(), '_elementor_edit_mode', true);
+          if (!empty($elementor_data) && $elementor_mode === 'builder') :
+              while (have_posts()) : the_post();
+                  the_content();
+              endwhile;
+          else :
+          ?>
+          """ + body + """
+          <?php endif; get_footer(); ?>
+          """
+          (theme / "front-page.php").write_text(front, encoding="utf-8")
+
+          (theme / "footer.php").write_text("""<?php wp_footer(); ?>
+          </body>
+          </html>
+          """, encoding="utf-8")
+
+          (theme / "functions.php").write_text(r'''<?php
+          if (!defined('ABSPATH')) { exit; }
+
+          function wave_brave_setup() {
+              add_theme_support('title-tag');
+              add_theme_support('post-thumbnails');
+              add_theme_support('custom-logo');
+              add_theme_support('responsive-embeds');
+              add_theme_support('align-wide');
+              add_theme_support('woocommerce');
+              add_theme_support('elementor');
+              register_nav_menus(array('primary' => __('Primary Menu', 'wave-brave')));
+          }
+          add_action('after_setup_theme', 'wave_brave_setup');
+
+          function wave_brave_assets() {
+              $version = wp_get_theme()->get('Version');
+              wp_enqueue_style('wave-brave-style', get_stylesheet_uri(), array(), $version);
+              wp_enqueue_script('wave-brave-main', get_template_directory_uri() . '/assets/main.js', array(), $version, true);
+          }
+          add_action('wp_enqueue_scripts', 'wave_brave_assets');
+
+          function wave_brave_elementor_support() {
+              add_theme_support('elementor');
+          }
+          add_action('after_setup_theme', 'wave_brave_elementor_support');
+          ''', encoding="utf-8")
+
+          (theme / "page.php").write_text("""<?php get_header(); ?>
+          <main class="section-wrap" style="padding-top:60px;padding-bottom:60px">
+          <?php while (have_posts()) : the_post(); ?>
+            <h1><?php the_title(); ?></h1>
+            <?php the_content(); ?>
+          <?php endwhile; ?>
+          </main>
+          <?php get_footer(); ?>
+          """, encoding="utf-8")
+
+          (theme / "index.php").write_text("""<?php get_header(); ?>
+          <main class="section-wrap" style="padding-top:60px;padding-bottom:60px">
+          <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
+            <article <?php post_class(); ?>>
+              <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+              <?php the_excerpt(); ?>
+            </article>
+          <?php endwhile; the_posts_pagination(); else : ?>
+            <p><?php esc_html_e('No content found.', 'wave-brave'); ?></p>
+          <?php endif; ?>
+          </main>
+          <?php get_footer(); ?>
+          """, encoding="utf-8")
+          PY
+          zip -qr wave-brave-wordpress-theme.zip wave-brave
+          unzip -t wave-brave-wordpress-theme.zip
+
+      - name: Upload installable theme ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: wave-brave-wordpress-theme
+          path: wave-brave-wordpress-theme.zip
+          if-no-files-found: error
+          retention-days: 14
