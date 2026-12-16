@@ -62,11 +62,13 @@ jobs:
               encoding="utf-8"
           )
 
-          # Rewrite asset URLs as complete PHP expressions; leave external URLs untouched.
-          theme_uri = "<?php echo esc_url(get_template_directory_uri() . '/assets/"
-          body = re.sub(r'((?:src|href)=)["\\']/assets/([^"\\']+)["\\']',
-                        lambda m: m.group(1) + '"' + theme_uri + m.group(2) + "'); ?>", body)
+          # Rewrite local asset URLs into valid PHP theme URLs.
+          def theme_asset(match):
+              attr, path = match.group(1), match.group(2)
+              return attr + "<?php echo esc_url(get_template_directory_uri() . '/assets/" + path + "'); ?>"
+          body = re.sub(r'((?:src|href)=)["\\']/assets/([^"\\']+)["\\']', theme_asset, body)
           body = re.sub(r'<script[^>]+src=["\\'][^"\\']*main\\.js["\\'][^>]*>\\s*</script>', '', body, flags=re.I)
+
 
           (theme / "header.php").write_text("""<!doctype html>
           <html <?php language_attributes(); ?>>
