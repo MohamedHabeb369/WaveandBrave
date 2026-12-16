@@ -104,22 +104,22 @@
 
       // Move to the next offer
       const nextOffer = () => {
-        const max = maxScroll();
+  const max = maxScroll();
 
-        if (max <= 8) return;
+  if (max <= 8) return;
 
-        if (offersCarousel.scrollLeft >= max - 8) {
-          offersCarousel.scrollTo({
-            left: 0,
-            behavior: 'smooth'
-          });
-        } else {
-          offersCarousel.scrollBy({
-            left: cardDistance(),
-            behavior: 'smooth'
-          });
-        }
-      };
+  if (offersCarousel.scrollLeft <= 8) {
+    offersCarousel.scrollTo({
+      left: max,
+      behavior: 'smooth'
+    });
+  } else {
+    offersCarousel.scrollBy({
+      left: -cardDistance(),
+      behavior: 'smooth'
+    });
+  }
+};
 
       // Manual arrows
       document.querySelectorAll('[data-carousel="offers"]').forEach(button => {
