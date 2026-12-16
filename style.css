@@ -334,6 +334,210 @@ html{scroll-behavior:auto}
 .wp-form-slot{padding:24px;min-height:220px}
 }
 
+/* =====================================
+   WAVE & BRAVE - RESPONSIVE REFINEMENT
+   ===================================== */
+
+/* Prevent unwanted horizontal overflow */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* Tablet and foldable screens */
+@media (min-width: 651px) and (max-width: 900px) {
+
+  .section-wrap {
+    padding: 80px 26px;
+  }
+
+  .yacht-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .hero {
+    min-height: 600px;
+    padding-left: 7vw;
+    padding-right: 7vw;
+  }
+
+  .hero-title {
+    font-size: clamp(58px, 8vw, 76px) !important;
+  }
+
+  .intro,
+  .events,
+  .contact,
+  .reviews-inner {
+    gap: 30px;
+  }
+
+  .experience-content,
+  .party-yacht-content {
+    padding: 55px 28px;
+  }
+
+  .offer-carousel {
+    grid-auto-columns: 70%;
+  }
+
+  .enquiry-form {
+    padding: 22px;
+  }
+}
+
+/* Phones and folded devices */
+@media (max-width: 650px) {
+
+  .site-header {
+    width: 100%;
+    min-height: 68px;
+  }
+
+  .hero {
+    min-height: 570px;
+    height: min(720px, calc(100svh - 68px));
+    padding: 55px 22px;
+  }
+
+  .hero-title {
+    font-size: clamp(43px, 12vw, 62px) !important;
+    letter-spacing: -2px !important;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    gap: 18px;
+  }
+
+  .button {
+    min-height: 48px;
+  }
+
+  .section-wrap {
+    padding: 60px 18px;
+  }
+
+  .intro h2,
+  .section-heading h2,
+  .events h2,
+  .contact h2 {
+    font-size: clamp(32px, 9vw, 40px);
+    letter-spacing: -1.5px;
+  }
+
+  .yacht-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .yacht-card img {
+    height: clamp(190px, 58vw, 260px);
+  }
+
+  .activity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .activity-card img {
+    height: clamp(115px, 34vw, 165px);
+  }
+
+  .activity-card p {
+    min-height: 0;
+  }
+
+  .offer-carousel {
+    grid-auto-columns: 88%;
+    gap: 13px;
+    scroll-padding-inline: 2px;
+  }
+
+  .offer-card img {
+    height: clamp(170px, 52vw, 220px);
+  }
+
+  .carousel-arrow {
+    width: 46px;
+    height: 46px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-form input,
+  .enquiry-form select,
+  .enquiry-form textarea {
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .wb-whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 370px) {
+
+  .brand-name {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .hero-title {
+    font-size: 43px !important;
+  }
+
+  .activity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Touch devices */
+@media (hover: none) and (pointer: coarse) {
+
+  .button,
+  .carousel-arrow,
+  .nav a,
+  .card-content a,
+  .activity-card a,
+  .offer-card a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .activity-card:hover,
+  .offer-card:hover,
+  .yacht-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
 @media(prefers-reduced-motion:reduce){
 .hero-title>span:first-child,.hero-title em,.hero-title .hero-subtitle{animation:none!important}
 }
