@@ -67,7 +67,7 @@ jobs:
               attr, path = match.group(1), match.group(2)
               return attr + "<?php echo esc_url(get_template_directory_uri() . '/assets/" + path + "'); ?>"
           body = re.sub(r"""((?:src|href)=)["']/assets/([^"']+)["']""", theme_asset, body)
-          body = re.sub(r'<script[^>]+src=["\\'][^"\\']*main\\.js["\\'][^>]*>\\s*</script>', '', body, flags=re.I)
+          body = re.sub(r"""<script[^>]+src=["'][^"']*main\\.js["'][^>]*>\\s*</script>""", "", body, flags=re.I)
 
 
           (theme / "header.php").write_text("""<!doctype html>
