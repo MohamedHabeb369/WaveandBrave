@@ -101,16 +101,15 @@
     };
 
     // Move to the next offer; return to the beginning at the end
-    const nextOffer = () => {
-      const maximum = maxScroll();
+    const nextOffer = (behavior = 'smooth') => {
+  const maxScroll = offersCarousel.scrollWidth - offersCarousel.clientWidth;
 
-      if (maximum <= 8) return;
-
-      if (offersCarousel.scrollLeft >= maximum - 8) {
-        offersCarousel.scrollTo({
-          left: 0,
-          behavior: 'smooth'
-        });
+  if (offersCarousel.scrollLeft >= maxScroll - 8) {
+    offersCarousel.scrollTo({ left: 0, behavior });
+  } else {
+    offersCarousel.scrollBy({ left: cardDistance(), behavior });
+  }
+};
       } else {
         offersCarousel.scrollBy({
           left: cardDistance(),
